@@ -1,0 +1,32 @@
+# Copia este archivo como terraform.tfvars para desarrollo local o pásalo de
+# forma explícita con -var-file. Nunca confirmes en Git un tfvars que contenga
+# secretos. Las credenciales de AWS se resuelven fuera de Terraform.
+
+project_name = "orders-platform"
+environment  = "dev"
+aws_region   = "us-east-1"
+table_name   = "orders-dev"
+
+# Para producción se recomienda conservar ambas protecciones activadas.
+enable_point_in_time_recovery = true
+deletion_protection_enabled   = false
+
+# El archivo semilla debe ser un arreglo JSON de productos o un objeto con una
+# propiedad "products". Los productos pueden usar JSON nativo o JSON DynamoDB.
+seed_products_enabled = true
+seed_products_path    = null
+
+tags = {
+  Project     = "orders-platform"
+  Environment = "dev"
+  ManagedBy   = "Terraform"
+  Owner       = "orders-team"
+  CostCenter  = "engineering"
+}
+
+# Ejemplo para producción:
+# environment                     = "prod"
+# table_name                      = "orders-prod"
+# deletion_protection_enabled     = true
+# enable_point_in_time_recovery   = true
+# seed_products_enabled           = false
